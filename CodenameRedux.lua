@@ -96,8 +96,8 @@ local function ApplySpeedMultiplier(playerName, multiplier)
     EnforceSpeedStatus(killerCharacter, multiplier)
 end
 
-local MainTab=Window:CreateTab("Main", 4483362458)
-MainTab:CreateSection("Speed")
+local MainTab=Window:CreateTab({name = "Main", icon = 4483362458})
+MainTab:CreateSection({name = "Speed", icon = 4483362458})
 local nullDMdependency = MainTab:CreateToggle({
     name = "Null Directional Movement",
     flag = "NullDirectionalMovement",
