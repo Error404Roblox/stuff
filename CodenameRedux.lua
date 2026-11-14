@@ -11,14 +11,6 @@ local Window = Rayfield:CreateWindow({
     --ConfigurationSaving = { Enabled = true }
 })
 
--- Content itself; Announcement tab
-local AnnouncementsTab = Window:CreateTab({name = "Announcements", icon = 4483362458})
-AnnouncementsTab:CreateSection({name = "Project Information", icon = 4483362458})
---[[AnnouncementsTab:CreateParagraph({
-    Title = "General Information",
-    Content = "First time doing it..."
-})]]--
-
 -- Reference to the folders
 local PlayersFolder = workspace:WaitForChild("Players")
 local KillerFolder = Players:WaitForChild("Killers")
