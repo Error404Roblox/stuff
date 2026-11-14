@@ -60,40 +60,41 @@ local function EnforceSpeedStatus(character, multiplier)
     local speedMultipliers = character:FindFirstChild("SpeedMultipliers")
     if not speedMultipliers then return end
 
-    local speedStatus = nil
+    -- Find existing SpeedStatus
+    local speedStatus = speedMultipliers:FindFirstChild("SpeedStatus")
 
-    -- Find existing SpeedStatus values and remove duplicates
-    --[[for _, object in ipairs(speedMultipliers:GetChildren()) do
-        if object.Name == "SpeedStatus" and object:IsA("NumberValue") then
-            if not speedStatus then
-                speedStatus = object
-            else
-                object:Destroy()
-            end
-        end
-    end]]--
-
-    -- Create SpeedStatus if it doesn't exist
+    -- Create only if it doesn't exist
     if not speedStatus then
         speedStatus = Instance.new("NumberValue")
         speedStatus.Name = "SpeedStatus"
+        speedStatus.Value = multiplier
         speedStatus.Parent = speedMultipliers
+        return
     end
 
-    -- Enforce local multiplier
-    if speedStatus.Value ~= multiplier then
+    -- Update existing value only when necessary
+    if speedStatus:IsA("NumberValue") and speedStatus.Value ~= multiplier then
         speedStatus.Value = multiplier
     end
 end
+
 -- Apply multiplier to all possible player locations
 local function ApplySpeedMultiplier(playerName, multiplier)
-    local spectatingCharacter = GetPlayerModel(SpectatingFolder, playerName, true)
-    local survivorCharacter = GetPlayerModel(SurvivorFolder, playerName, false)
-    local killerCharacter = GetPlayerModel(KillerFolder, playerName, false)
+    local folders = {
+        {Folder = SpectatingFolder, Spectating = true},
+        {Folder = SurvivorFolder, Spectating = false},
+        {Folder = KillerFolder, Spectating = false}
+    }
 
-    EnforceSpeedStatus(spectatingCharacter, multiplier)
-    EnforceSpeedStatus(survivorCharacter, multiplier)
-    EnforceSpeedStatus(killerCharacter, multiplier)
+    for _, data in ipairs(folders) do
+        local character = GetPlayerModel(
+            data.Folder,
+            playerName,
+            data.Spectating
+        )
+
+        EnforceSpeedStatus(character, multiplier)
+    end
 end
 
 window:CreateSection({ name = "General" })
@@ -123,7 +124,7 @@ local nullDMdependency = MainTab:CreateToggle({
                     end
                     SetDirectionalMovement(SurvivorFolder, playerName, 1)
                     SetDirectionalMovement(KillerFolder, playerName, 1)
-                task.wait(0.1)
+                task.wait(0.05)
                 end
             end)
         end
