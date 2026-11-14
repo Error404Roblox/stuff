@@ -3,7 +3,7 @@ if game.PlaceId ~= 86635275427451 then return end
 -- Rayfield UI Setup (Moved to top so windows/tabs exist before listeners register)
 local Rayfield = loadstring(game:HttpGet("https://sirius.menu/gen2"))()
 
-local Window = Rayfield:CreateWindow({
+local window = Rayfield:CreateWindow({
     name = "Codename: Script",
     subtitle = "by Anon",
     sidebarLayout = true,
@@ -96,8 +96,10 @@ local function ApplySpeedMultiplier(playerName, multiplier)
     EnforceSpeedStatus(killerCharacter, multiplier)
 end
 
-local MainTab=Window:CreateTab({name = "Main", icon = 4483362458})
-MainTab:CreateSection({name = "Speed", icon = 4483362458})
+window:CreateSection({ name = "General" })
+local MainTab=window:CreateTab({ name = "Main", icon = 93364949241311 })
+
+MainTab:CreateSection({ name = "Speed", icon = 93364949241311 })
 local nullDMdependency = MainTab:CreateToggle({
     name = "Null Directional Movement",
     flag = "NullDirectionalMovement",
