@@ -12,12 +12,12 @@ local Window = Rayfield:CreateWindow({
 })
 
 -- Content itself; Announcement tab
-local AnnouncementsTab = Window:CreateTab(name = "Announcements", icon = 4483362458)
-AnnouncementsTab:CreateSection("Project Information")
-AnnouncementsTab:CreateParagraph({
+local AnnouncementsTab = window:CreateTab({name = "Announcements", icon = 4483362458})
+AnnouncementsTab:CreateSection({name = "Project Information", icon = 4483362458})
+--[[AnnouncementsTab:CreateParagraph({
     Title = "General Information",
     Content = "First time doing it..."
-})
+})]]--
 
 -- Reference to the folders
 local PlayersFolder = workspace:WaitForChild("Players")
@@ -47,7 +47,7 @@ local function SetDirectionalMovement(folder, playerName, value)
     end
 end
 -- Get the player's character model
---[[local function GetPlayerModel(folder, playerName, isSpectating)
+local function GetPlayerModel(folder, playerName, isSpectating)
     if isSpectating then
         return folder:FindFirstChild(playerName)
     end
@@ -71,7 +71,7 @@ local function EnforceSpeedStatus(character, multiplier)
     local speedStatus = nil
 
     -- Find existing SpeedStatus values and remove duplicates
-    for _, object in ipairs(speedMultipliers:GetChildren()) do
+    --[[for _, object in ipairs(speedMultipliers:GetChildren()) do
         if object.Name == "SpeedStatus" and object:IsA("NumberValue") then
             if not speedStatus then
                 speedStatus = object
@@ -79,7 +79,7 @@ local function EnforceSpeedStatus(character, multiplier)
                 object:Destroy()
             end
         end
-    end
+    end]]--
 
     -- Create SpeedStatus if it doesn't exist
     if not speedStatus then
@@ -103,7 +103,6 @@ local function ApplySpeedMultiplier(playerName, multiplier)
     EnforceSpeedStatus(survivorCharacter, multiplier)
     EnforceSpeedStatus(killerCharacter, multiplier)
 end
-]]--
 
 local MainTab=Window:CreateTab("Main", 4483362458)
 MainTab:CreateSection("Speed")
@@ -113,7 +112,7 @@ local nullDMdependency = MainTab:CreateToggle({
     description = "Disables directional movement dependency.",
     value = true,
     callback = function(value)
-        print("Null Directional Movement:", value)
+        print("Null Directional Movement: ", value)
         _G.NDM = value
         if _G.NDM then
             local playerName = game.Players.LocalPlayer.Name
@@ -136,7 +135,7 @@ local nullDMdependency = MainTab:CreateToggle({
         end
     end,
 })
---[[local speedMultiAdjust = MainTab:CreateInput({
+local speedMultiAdjust = MainTab:CreateInput({
     name = "SpeedMulti Value",
     numeric = true,
     value = "1",
@@ -175,7 +174,6 @@ local speedMultiToggle = MainTab:CreateToggle({
 })
 
 speedMultiToggle:Set(false)
-]]--
 nullDMdependency:Set(false)
 
 --[[
