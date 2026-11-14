@@ -47,7 +47,7 @@ local function SetDirectionalMovement(folder, playerName, value)
     end
 end
 -- Get the player's character model
-local function GetPlayerModel(folder, playerName, isSpectating)
+--[[local function GetPlayerModel(folder, playerName, isSpectating)
     if isSpectating then
         return folder:FindFirstChild(playerName)
     end
@@ -71,7 +71,7 @@ local function EnforceSpeedStatus(character, multiplier)
     local speedStatus = nil
 
     -- Find existing SpeedStatus values and remove duplicates
-    --[[for _, object in ipairs(speedMultipliers:GetChildren()) do
+    for _, object in ipairs(speedMultipliers:GetChildren()) do
         if object.Name == "SpeedStatus" and object:IsA("NumberValue") then
             if not speedStatus then
                 speedStatus = object
@@ -79,7 +79,7 @@ local function EnforceSpeedStatus(character, multiplier)
                 object:Destroy()
             end
         end
-    end]]--
+    end
 
     -- Create SpeedStatus if it doesn't exist
     if not speedStatus then
@@ -103,7 +103,7 @@ local function ApplySpeedMultiplier(playerName, multiplier)
     EnforceSpeedStatus(survivorCharacter, multiplier)
     EnforceSpeedStatus(killerCharacter, multiplier)
 end
-
+]]--
 
 local MainTab=Window:CreateTab("Main", 4483362458)
 MainTab:CreateSection("Speed")
@@ -136,7 +136,7 @@ local nullDMdependency = MainTab:CreateToggle({
         end
     end,
 })
-local speedMultiAdjust = MainTab:CreateInput({
+--[[local speedMultiAdjust = MainTab:CreateInput({
     name = "SpeedMulti Value",
     numeric = true,
     value = "1",
@@ -175,6 +175,7 @@ local speedMultiToggle = MainTab:CreateToggle({
 })
 
 speedMultiToggle:Set(false)
+]]--
 nullDMdependency:Set(false)
 
 --[[
