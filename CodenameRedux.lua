@@ -13,9 +13,9 @@ local Window = Rayfield:CreateWindow({
 
 -- Reference to the folders
 local PlayersFolder = workspace:WaitForChild("Players")
-local KillerFolder = Players:WaitForChild("Killers")
-local SurvivorFolder = Players:WaitForChild("Survivors")
-local SpectatingFolder = Players:WaitForChild("Spectating")
+local KillerFolder = PlayersFolder:WaitForChild("Killers")
+local SurvivorFolder = PlayersFolder:WaitForChild("Survivors")
+local SpectatingFolder = PlayersFolder:WaitForChild("Spectating")
 
 -- Outside reference values
 local speedMulti = 1
