@@ -12,7 +12,7 @@ local Window = Rayfield:CreateWindow({
 })
 
 -- Content itself; Announcement tab
-local AnnouncementsTab = window:CreateTab({name = "Announcements", icon = 4483362458})
+local AnnouncementsTab = Window:CreateTab({name = "Announcements", icon = 4483362458})
 AnnouncementsTab:CreateSection({name = "Project Information", icon = 4483362458})
 --[[AnnouncementsTab:CreateParagraph({
     Title = "General Information",
