@@ -13,10 +13,7 @@ local Window = Rayfield:CreateWindow({
 })
 --Flags
 _G.AutoUseSD = false
-_G.SDinput = 150
-
 _G.AutoUseEW = false
-_G.EWinput = 140
 
 _G.DropSpeed = "1"
 
@@ -31,6 +28,7 @@ local Workspace, RunService = game:GetService("Workspace"), game:GetService("Run
 local RS = game:GetService("ReplicatedStorage")
 local Functions = RS:FindFirstChild("Functions")
 local Events = RS:FindFirstChild("Events")
+local LPlayer = game:GetService("Players").LocalPlayer
 
 
 AnnouncementsTab:CreateSection("Project Information")
@@ -204,5 +202,15 @@ SettingsTab:CreateButton({
     Name = "Dex++",
     Callback = function()
         loadstring(game:HttpGet("https://github.com/AZYsGithub/DexPlusPlus/releases/latest/download/out.lua"))()
+    end,
+})
+SettingsTab:CreateButton({
+    Name = "Increase Size of Sell Button",
+    Callback = function()
+        local button = LPlayer.PlayerGui.MainGui.MainFrame:WaitForChild("SelectedFrame"):WaitForChild("SellFrame"):WaitForChild("ButtonHitbox")
+        button.Size = UDim2.new(button.Size.X.Scale+1,
+                                button.Size.X.Offset,
+                                button.Size.Y.Scale,
+                                button.Size.Y.Offset)
     end,
 })
