@@ -14,11 +14,16 @@ local Window = Rayfield:CreateWindow({
 --Flags
 _G.AutoUseSD = false
 _G.SDinput = 150
+
+_G.AutoUseEW = false
+_G.EWinput = 140
+
 _G.DropSpeed = "1"
 
 -- TABS
 local AnnouncementsTab = Window:CreateTab("Announcements", 4483362458)
 local MainTab = Window:CreateTab("Main Functions", 4483362458)
+local AbilitiesTab = Window:CreateTab("Abilities", 4483362458)
 local SettingsTab = Window:CreateTab("Settings", 4483362458)
 
 -- Folders
@@ -37,8 +42,44 @@ AnnouncementsTab:CreateParagraph({
 -- Main Tab
 MainTab:CreateSection("Main Features")
 
+MainTab:CreateDropdown({
+    Name = "Speed Up Game (IT'S FREEEEE)",
+    Options = {"1", "1.5", "2"},
+    CurrentOption = {"1"},
+    MultipleOptions = false,
+    Flag = "DropSpeed", -- A flag is the identifier for the configuration file; make sure every element has a different flag if you're using configuration saving to ensure no overlaps
+    Callback = function(Options)
+        local selectedSpeed = Options[1]
+
+        if not selectedSpeed then
+            warn("No game speed selected.")
+            return
+        end
+
+        _G.DropSpeed = selectedSpeed
+        local Event = Functions:FindFirstChild("ChangeGameSpeed")
+
+        if not Event then
+            warn("ChangeGameSpeed was not found.")
+            return
+        end
+
+        local speedNumber = tonumber(selectedSpeed)
+        local success, err = pcall(function()
+            Event:InvokeServer(speedNumber)
+        end)
+        if success then
+            print("Game speed was changed to " .. selectedSpeed)
+        else
+            warn("Game speed error:", err)
+        end
+    end,
+})
+--Abilities Tab
+AbilitiesTab:CreateSection("Supply Drop")
+
 -- Supply Drop delay input
-MainTab:CreateInput({
+AbilitiesTab:CreateInput({
     Name = "Use Supply Drop every...",
     CurrentValue = "150",
     PlaceholderText = "<x> second(s)",
@@ -56,9 +97,8 @@ MainTab:CreateInput({
         end
     end,
 })
-
 -- Auto Supply Drop
-MainTab:CreateToggle({
+AbilitiesTab:CreateToggle({
     Name = "Auto Use Supply Drop",
     CurrentValue = false,
     Flag = "AutoUseSD",
@@ -98,41 +138,65 @@ MainTab:CreateToggle({
         end)
     end,
 })
-MainTab:CreateDropdown({
-    Name = "Speed Up Game (IT'S FREEEEE)",
-    Options = {"1", "1.5", "2"},
-    CurrentOption = {"1"},
-    MultipleOptions = false,
-    Flag = "DropSpeed", -- A flag is the identifier for the configuration file; make sure every element has a different flag if you're using configuration saving to ensure no overlaps
-    Callback = function(Options)
-    -- The function that takes place when the selected option is changed
-    -- The variable (Options) is a table of strings for the current selected options
-        local selectedSpeed = Options[1]
+AbilitiesTab:CreateSection("Essence's Wrath")
+-- Essence's Wrath delay input
+AbilitiesTab:CreateInput({
+    Name = "Use Essence's Wrath every...",
+    CurrentValue = "140",
+    PlaceholderText = "<x> second(s)",
+    RemoveTextAfterFocusLost = false,
+    Flag = "EWinput",
 
-        if not selectedSpeed then
-            warn("No game speed selected.")
-            return
-        end
+    Callback = function(Text)
+        local number = tonumber(Text)
 
-        _G.DropSpeed = selectedSpeed
-        local Event = Functions:FindFirstChild("ChangeGameSpeed")
-
-        if not Event then
-            warn("ChangeGameSpeed was not found.")
-            return
-        end
-
-        local speedNumber = tonumber(selectedSpeed)
-
-        local success, err = pcall(function()
-            Event:InvokeServer(speedNumber)
-        end)
-
-        if success then
-            print("Game speed was changed to " .. selectedSpeed)
+        if number and number > 0 then
+            _G.EWinput = number
+            print("Essence's Wrath delay set to:", number)
         else
-            warn("Game speed error:", err)
+            warn("Invalid Essence's Wrath delay:", Text)
         end
+    end,
+})
+-- Auto Essence's Wrath
+AbilitiesTab:CreateToggle({
+    Name = "Auto Use Essence's Wrath",
+    CurrentValue = false,
+    Flag = "AutoUseEW",
+
+    Callback = function(Value)
+        _G.AutoUseEW = Value
+
+        if not Value then
+            print("Auto Essence's Wrath disabled.")
+            return
+        end
+
+        print("Auto Essence's Wrath enabled.")
+
+        task.spawn(function()
+            while _G.AutoUseEW do
+                local Event = Functions:FindFirstChild("UsePerk")
+
+                if Event then
+                    local success, err = pcall(function()
+                        Event:InvokeServer("Essence's Wrath")
+                    end)
+
+                    if success then
+                        print("Essence's Wrath was used.")
+                    else
+                        warn("Essence's Wrath error:", err)
+                    end
+                else
+                    warn("UsePerk RemoteFunction not found.")
+                end
+
+                task.wait(_G.EWinput or 140)
+            end
+
+            print("Auto Essence's Wrath loop stopped.")
+        end)
     end,
 })
 -- Settings Tab
